@@ -187,6 +187,7 @@ body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opac
   .finale .cat .pan{font-size:2.7rem}
   .dock .wide{flex-basis:18rem;max-width:30rem}.dock .segreta{width:auto;flex:1 1 100%}.dock .sol{width:auto;flex:1 1 14rem}
   .v-tv .cat.l5 .pan{font-size:3rem}.v-tv .cat.l3 .pan{font-size:4rem}.v-tv .ri{min-height:5.2rem}.v-tv .ri p{font-size:1.9rem}.v-tv .ring{width:14rem;height:14rem}.v-tv .pot .ring{width:6rem;height:6rem}
+  .barra{margin-bottom:-2.6rem;position:relative;z-index:2}
   .logo .pan{font-size:5rem}.logo .pan:last-child{font-size:4.5rem}.logo{width:32rem}
 }
 /* ── telefono in verticale ── */
