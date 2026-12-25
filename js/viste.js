@@ -3,7 +3,7 @@
 var VISTA={tipo:'solo',menu:false,sbircia:false,ruolo:'regia'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function B(a,v,l,cls,dis){return '<button data-a="'+a+'"'+(v===null||v===undefined?'':" data-v='"+esc(JSON.stringify(v)).replace(/'/g,'&#39;')+"'")+' class="'+(cls||'')+'"'+(dis?' disabled':'')+'>'+l+'</button>';}
-function pan(txt,cls,key){return '<div class="pan '+(cls||'')+'" data-an="'+esc(key||'')+'"><span>'+txt+'</span></div>';}
+function pan(txt,cls,key){return '<div class="pan '+(cls||'')+'" data-an="'+esc(key||'')+'"><span><b class="tx">'+txt+'</b></span></div>';}
 var ANELLO='<i class="lk"></i>',ANELLO_ON='<i class="lk on"></i>';
 function celle(sol,n){return '<b class="cel">'+sol.split('').map(function(c,i){return c===' '?'<u class="sp"></u>':'<u'+(i<n?' class="v">'+esc(c):'>')+'</u>';}).join('')+'</b>';}
 
@@ -72,7 +72,7 @@ function pubRaffica(iv,t,L,ok){
   var et={ok:'✓',passo:'↷',no:'✕',tempo:'⏱'};
   if(iv.st==='pronti')return '<section class="st centro"><p class="num">Tocca a</p><h1 class="t'+t+'">'+esc(nome(t))+'</h1><p class="nota">'+(cpu(t)?'Il computer pensa in fretta: ha un terzo del tempo.':'<b>'+G.cfg.t3+' secondi</b>, '+G.cfg.p3+' punti a parola. Il gioco suggerisce, tu indovini.')+'</p></section>';
   return '<section class="st centro inte raf">'+(iv.st==='gioco'?'<div class="raft">'+ring()+'<p class="conta"><strong data-num="iv'+iv.k+'">'+ok+'</strong> '+(ok===1?'indovinata':'indovinate')+'</p></div>'+
-      '<div class="sugi">'+iv.sg.slice(0,iv.ns).map(function(s,i){return pan(esc(s),'','sg'+iv.usate.length+i);}).join('')+'</div>'+ANELLO+pan(celle(iv.w,1),'hid','')+(iv.no?'<p class="es ko">No, «'+esc(iv.no)+'» non è giusta</p>':'')
+      '<div class="sugi">'+iv.sg.slice(0,iv.ns).map(function(s,i){return pan(esc(s),'','sg'+iv.usate.length+i);}).join('')+'</div>'+ANELLO+pan(celle(iv.w,G.cfg.dif>2&&iv.ns<2?0:1),'hid','')+(iv.no?'<p class="es ko">No, «'+esc(iv.no)+'» non è giusta</p>':'')
     :'<h1 class="t'+t+'">'+esc(nome(t))+'</h1><p class="conta"><strong>'+ok+'</strong> '+(ok===1?'parola indovinata':'parole indovinate')+'</p>')+
     '<div class="usate">'+(iv.st==='gioco'?L.slice(-4):L).map(function(x){return '<span class="u '+x.r+'">'+et[x.r]+' '+esc(x.w)+'</span>';}).join('')+'</div></section>';
 }

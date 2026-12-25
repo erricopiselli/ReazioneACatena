@@ -46,6 +46,7 @@ function disegna(){
   document.body.className='v-'+VISTA.tipo+(G?' in-'+G.scr:'');
   if(!trapianta(pagina()))app.innerHTML=ULTHTML;
   me=document.querySelector('.menu');if(me)me.scrollTop=my;
+  adatta();
   // anima solo ciò che è comparso adesso
   var ora={};app.querySelectorAll('[data-an]').forEach(function(e){var k=e.dataset.an;if(!k)return;ora[k]=1;if(!PREC[k])e.classList.add('entra');});PREC=ora;
   // i numeri salgono e scendono
@@ -55,6 +56,16 @@ function disegna(){
   if((!document.activeElement||document.activeElement===document.body)&&(DEV==='tv'||DEV==='pc'||(DEV==='cast'&&!RP))){var b=app.querySelector('.menu .pri,.velo .pri')||app.querySelector('.pri:not(:disabled),.scelto,.op:not(:disabled),.dock button:not(:disabled)');if(b)try{b.focus({preventScroll:true});}catch(e){}}
   battito();musica();
 }
+// Le parole lunghe si rimpiccioliscono quanto basta per stare dentro il pannello, punte comprese
+function adatta(){
+  app.querySelectorAll('.pan').forEach(function(p){
+    var t=p.querySelector('.tx');if(!t)return;t.style.fontSize='';
+    var em=parseFloat(getComputedStyle(p).fontSize),largo=p.clientWidth-em*2.1,w=t.offsetWidth;
+    if(w>largo&&largo>0)t.style.fontSize=Math.max(.35,largo/w*.99)+'em';
+  });
+}
+window.addEventListener('resize',adatta);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(adatta);
 function scorri(e,p,n,k){
   e.classList.add(n>p?'su':'giu');var t0=null;
   function f(t){if(t0===null)t0=t;var x=Math.min(1,(t-t0)/700);if(!e.isConnected)return;e.textContent=Math.round(p+(n-p)*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(f);}

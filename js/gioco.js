@@ -77,7 +77,7 @@ try{USATI=Object.assign(USATI,JSON.parse(localStorage.getItem('rac_usati')||'{}'
 function segna(k,id){if(USATI[k].indexOf(id)<0)USATI[k].push(id);try{localStorage.setItem('rac_usati',JSON.stringify(USATI));}catch(e){}}
 function pesca(k,lista,n){           // n elementi, divisi tra le difficoltà, dal più facile
   n=Math.min(n,lista.length);
-  var out=[],ds=[[1,2],[1,2,3],[2,3]][(G.cfg.dif||2)-1].filter(function(d){return lista.some(function(x){return (x.d||1)===d;});});
+  var out=[],ds=[[1],[1,2],[3]][(G.cfg.dif||2)-1].filter(function(d){return lista.some(function(x){return (x.d||1)===d;});});
   ds.forEach(function(d,i){
     var q=Math.floor(n/ds.length)+(i>=ds.length-n%ds.length?1:0),tutti=[];
     lista.forEach(function(x,ix){if((x.d||1)===d)tutti.push(ix);});
@@ -120,8 +120,10 @@ function avviaManche(){
   if(m===3&&duello()){var q=G.t[0].p<=G.t[1].p?0:1;G.f={duello:true,primo:q,n:0,t:q,pot:0,ini:0,l:pesca('f',FINALI,G.cfg.n4),i:0,err:0};G.turn=q;apriFinale();}
   else if(m===3){var t=G.t[0].p>=G.t[1].p?0:1;G.turn=t;G.f={t:t,pot:G.t[t].p,ini:G.t[t].p,l:pesca('f',FINALI,G.cfg.n4),i:0,err:0};apriFinale();}
 }
-function apriEnigma(){segna('e',G.x.l[G.x.i]);G.open=duello()?1:0;G.prov=[];G.sol=null;G.err=null;G.turn=G.x.i%2;G.sc=0;G.tm=null;if(G.open)tmRisposta();}
-function apriCatena(){segna('c',G.x.l[G.x.i]);G.lett=0;G.sol=null;G.err=null;G.prov=[];G.turn=G.tie?(G.cfg.cond&&!duello()?-1:Math.floor(Math.random()*2)):G.x.i%2;G.sc=0;tmRisposta();}
+// Turni sempre alternati: tocca a chi non ha giocato per ultimo
+function prossimo(){return G.ult===0||G.ult===1?1-G.ult:0;}
+function apriEnigma(){segna('e',G.x.l[G.x.i]);G.open=duello()?1:0;G.prov=[];G.sol=null;G.err=null;G.turn=prossimo();G.sc=0;G.tm=null;if(G.open)tmRisposta();}
+function apriCatena(){segna('c',G.x.l[G.x.i]);G.lett=0;G.sol=null;G.err=null;G.prov=[];G.turn=G.tie?(G.cfg.cond&&!duello()?-1:prossimo()):prossimo();G.sc=0;tmRisposta();}
 function tmRisposta(){if(G.cfg.tr&&!G.sol)tmStart(G.cfg.tr);else G.tm=null;}
 function apriFinale(){var f=G.f;segna('f',f.l[f.i]);f.step=0;f.st='attesa';f.aiuti=0;f.out=[];f.sel=null;f.ok=[];f.sb=0;mescolaOpzioni();G.tm=null;}
 function mescolaOpzioni(){var f=G.f,F=FINALI[f.l[f.i]],h=F.h[f.step];f.libera=G.cfg.dif>1||!h[0];f.opz=f.libera?[]:mischia([F.c[f.step+1],h[0],h[1]]);}
@@ -156,7 +158,7 @@ function fineManche(){G.scr='recap';G.tm=null;G.sol=null;onFx('fanfara');}
 function scaduto(){
   onFx('gong');
   if((G.man<2&&G.scr==='gioco'||G.scr==='spareggio')&&!G.sol){       // tempo di risposta finito: vale come un errore
-    var t=G.turn;G.tm=null;G.err={t:t,tempo:true};
+    var t=G.turn;G.tm=null;G.err={t:t,tempo:true};if(t>=0)G.ult=t;
     if(duello()){tentato(t);tmRisposta();return;}
     G.sc=(G.sc||0)+1;
     if(t>=0&&(G.cfg.passa||G.tie)){G.turn=1-t;if(G.sc<2)tmRisposta();}   // scaduto per tutti e due: decide il conduttore
@@ -180,7 +182,7 @@ var CMD = {
   modo:function(m){if(['sq','uno','pc'].indexOf(m)<0)return;G.cfg.mod=m;G.cfg.cond=m==='sq';prefs();},
   livello:function(v){G.cfg[v.k]=v.n;prefs();},
   regoleBase:function(){var m=G.cfg.mod,c=G.cfg.cond;G.cfg=cfg0();G.cfg.mod=m;G.cfg.cond=c;prefs();},
-  comincia:function(){G.t.forEach(function(t){t.p=0;});vaiManche(0);},
+  comincia:function(){G.ult=null;G.t.forEach(function(t){t.p=0;});vaiManche(0);},
   avvia:function(){avviaManche();},
   indizio:function(){if(G.sol||G.open>=4)return;G.open++;G.err=null;G.sc=0;tmRisposta();onFx('indizio');},
   lettera:function(){var s=soluzione();if(!s||G.sol)return;if(G.lett<s.s.length-1){G.lett++;G.sc=0;if(!G.tm)tmRisposta();onFx('indizio');}},
@@ -188,19 +190,19 @@ var CMD = {
     if(G.man===3&&G.f&&G.scr==='gioco'){esitoFinale(true,soluzione()?soluzione().s:'');return;}
     if(G.sol||(G.man===0&&!G.tie&&!G.open))return;
     var t=v===0||v===1?v:G.turn;if(t<0)return;G.turn=t;G.err=null;
-    attesa(1500,function(){var p=valore();punti(t,p);G.sol={t:t,p:p};G.tm=null;onFx('giusto');});
+    attesa(1500,function(){var p=valore();punti(t,p);G.sol={t:t,p:p};G.ult=t;G.tm=null;onFx('giusto');});
   },
   sbagliato:function(x){
     if(G.man===3&&G.f&&G.scr==='gioco'){esitoFinale(false,x||'');return;}
     if(G.sol||(G.man===0&&!G.tie&&!G.open))return;
-    var t=G.turn;attesa(900,function(){G.err={t:t};if(duello()){onFx('sbagliato');tentato(t);}else if(G.tie&&t>=0)G.turn=1-t;else if(G.cfg.passa&&t>=0)G.turn=1-t;if(!duello())onFx('sbagliato');G.sc=0;tmRisposta();});
+    var t=G.turn;attesa(900,function(){G.err={t:t};if(t>=0)G.ult=t;if(duello()){onFx('sbagliato');tentato(t);}else if(G.tie&&t>=0)G.turn=1-t;else if(G.cfg.passa&&t>=0)G.turn=1-t;if(!duello())onFx('sbagliato');G.sc=0;tmRisposta();});
   },
   passo:function(){if(G.sol||!duello()||G.man>1&&!G.tie)return;G.err=null;onFx('passo');tentato(G.turn);tmRisposta();},
   suggerisci:function(){var iv=G.iv;if(iv&&iv.raf&&iv.st==='gioco'&&iv.ns<2){iv.ns=2;onFx('indizio');}},
   prova:function(x){var s=soluzione();if(!s||!norm(String(x)))return;x=String(x).slice(0,24);var si=uguale(x,s.alt);
     if(G.man===2&&G.scr==='gioco'){if(si)segnaIv('ok');else{G.iv.no=x;onFx('passo');}return;}
     G.detto=x;if(si)CMD.giusto();else CMD.sbagliato(x);},
-  rivela:function(){if(G.sol)return;G.err=null;G.tm=null;G.sol={t:-1,p:0};onFx('rivela');},
+  rivela:function(){if(G.sol)return;G.err=null;G.tm=null;if(!duello()&&G.turn>=0)G.ult=G.turn;G.sol={t:-1,p:0};onFx('rivela');},
   avanti:function(){
     if(G.scr==='recap'){
       if(G.man===2&&!duello()&&G.t[0].p===G.t[1].p){G.tie=true;G.scr='spareggio';G.x={l:pesca('c',CATENE,1),i:0};apriCatena();onFx('via');return;}
@@ -244,8 +246,8 @@ var CMD = {
 };
 // Un tentativo a testa: quando hanno provato tutti e due si va avanti da soli
 function tentato(t){
-  G.prov=(G.prov||[]).concat(t);
-  if(G.prov.length<2){G.turn=1-t;return;}
+  G.prov=(G.prov||[]).concat(t);G.ult=t;G.turn=1-t;
+  if(G.prov.length<2)return;
   G.prov=[];
   if(G.man===0&&!G.tie){if(G.open<4){G.open++;onFx('indizio');}else CMD.rivela();}
   else if(G.lett<Math.min(3,soluzione().s.length-2)){G.lett++;onFx('indizio');}else CMD.rivela();
@@ -270,7 +272,7 @@ function fineGara(){
 }
 function anello(bravi){
   var f=G.f;G.tm=null;f.ok[f.step]=bravi?1:0;f.sb=0;
-  if(f.duello){f.n++;G.turn=(f.primo+f.n)%2;}
+  if(f.duello){f.n++;G.ult=G.turn;G.turn=1-G.turn;}
   if(f.step<2){f.step++;f.out=[];f.aiuti=0;f.st='attesa';mescolaOpzioni();}else f.st='catena';
 }
 function segnaIv(r){

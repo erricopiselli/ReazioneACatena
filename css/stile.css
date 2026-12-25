@@ -35,6 +35,7 @@ h1{font-size:3rem}h2{font-size:1.7rem}
 .pan::before{content:"";position:absolute;inset:0;clip-path:var(--punta);background:linear-gradient(180deg,#fff3c4,var(--oro) 35%,#a34b00 75%,#ffd36b)}
 .pan>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.3em;min-height:1.75em;margin:.13em;padding:.12em 1.1em;clip-path:var(--punta);
   background:linear-gradient(180deg,rgba(255,255,255,.38) 0 46%,rgba(255,255,255,0) 47%),linear-gradient(180deg,#2c5cff,#0a1c78);text-shadow:0 .06em .1em rgba(0,0,0,.55)}
+.tx{display:block;flex:none;white-space:nowrap;font-weight:inherit}
 .pan.oro>span,.pan.ok>span{color:#3a1500;text-shadow:none}
 .pan.oro>span{background:linear-gradient(180deg,rgba(255,255,255,.6) 0 46%,transparent 47%),linear-gradient(180deg,#ffd75e,#ff8a00)}
 .pan.ok>span{background:linear-gradient(180deg,rgba(255,255,255,.6) 0 46%,transparent 47%),linear-gradient(180deg,#ffe88a,#ffae00)}
