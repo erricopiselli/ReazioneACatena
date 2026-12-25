@@ -174,10 +174,16 @@ input::placeholder{color:#66719e}
 .rg{display:flex;align-items:center;gap:.45rem;padding:.2rem 0}.rg span{flex:1;min-width:0}.rg b{min-width:2.8rem;text-align:center;font-family:var(--parola);font-size:1.5rem}.rg .mini{min-width:2.7rem;padding:.35rem .5rem}
 .rg.s0 span,.rg.s1 span{color:var(--c);font-weight:700}
 
+/* ── tempo di risposta e indizi non usati ── */
+.rt{display:flex;align-items:center;justify-content:center;gap:.8rem}.rt .es{margin:0;padding:.1rem .6rem}
+.rt .ring{width:3.7rem;height:3.7rem}.rt .ring b{font-size:1.8rem}
+.ri.dopo{border-style:dashed}.ri.dopo b{background:#2a3a94;color:#e3e9ff}.ri.dopo p{color:#c9d5ff}
+
 /* ── modalità e difficoltà ── */
 .seg{display:flex;gap:.3rem;width:100%;background:rgba(5,9,42,.75);border:.1rem solid rgba(255,255,255,.25);border-radius:1.1rem;padding:.3rem}
 .seg button{flex:1;min-width:0;background:none;padding:.5rem .4rem;min-height:2.8rem;font-size:1.05rem}
 .seg button.on{background:linear-gradient(180deg,#ffd75e,#ff8a00);color:#3a1500}
+.dif span{flex:0 0 7rem}
 .dif{display:flex;align-items:center;gap:.9rem;width:100%;font-weight:700}
 .pensa{font-size:1.4rem;padding:.6rem;animation:lampeggia 1.2s infinite}
 .raft{display:flex;align-items:center;justify-content:center;gap:1.6rem}.raf .ring{width:7rem;height:7rem}.raf .ring b{font-size:3.2rem}
@@ -195,7 +201,8 @@ body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opac
   .finale{flex-direction:row;align-items:center;gap:2.5rem}.finale .col{flex:1}.finale .dx{justify-content:center}
   .finale .cat .pan{font-size:2.7rem}
   .dock .wide{flex-basis:18rem;max-width:30rem}.dock .segreta{width:auto;flex:1 1 100%}.dock .sol{width:auto;flex:1 1 14rem}
-  .v-tv .cat.l5 .pan{font-size:3rem}.v-tv .cat.l3 .pan{font-size:4rem}.v-tv .ri{min-height:5.2rem}.v-tv .ri p{font-size:1.9rem}.v-tv .ring{width:14rem;height:14rem}.v-tv .pot .ring{width:6rem;height:6rem}
+  .v-tv .cat.l5 .pan{font-size:3rem}.v-tv .cat.l3 .pan{font-size:4rem}.v-tv .ri{min-height:5.2rem}.v-tv .ri p{font-size:1.9rem}.v-tv .ring{width:14rem;height:14rem}.v-tv .rt .ring{width:4.4rem;height:4.4rem}.v-tv .pot .ring{width:6rem;height:6rem}
+  .setup .logo{display:none}
   .barra{margin-bottom:-2.6rem;position:relative;z-index:2}
   .logo .pan{font-size:5rem}.logo .pan:last-child{font-size:4.5rem}.logo{width:32rem}
 }
@@ -210,6 +217,7 @@ body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opac
   .finale{gap:.6rem}.finale .cat .pan{font-size:1.5rem}.finale .lk{height:1.6rem;margin:-.55rem auto}
   .dock{position:sticky;bottom:.4rem;z-index:3;padding:.55rem;gap:.5rem;background:rgba(5,9,42,.94)}.home .gran{font-size:2rem;padding:.8rem 3.4rem}.op{font-size:1.6rem;padding:.4rem .7rem}.pot>strong{font-size:2.8rem}
   .ring{width:7.5rem;height:7.5rem}.ring b{font-size:3.4rem}.pot .ring{width:3.6rem;height:3.6rem}.pot .ring b{font-size:1.7rem}
+  .rt .ring{width:3.3rem;height:3.3rem}.rt .ring b{font-size:1.6rem}
   .centro{gap:.8rem}.big{font-size:3.6rem}.dock>button{flex-basis:7rem}.pz h1{font-size:4rem}
   .seg button{font-size:.92rem;padding:.45rem .2rem}.dif{gap:.6rem}.raf .pan{font-size:1.9rem}.sugi{gap:.4rem;flex-wrap:wrap}.sugi .pan{flex:1 1 42%;width:auto;font-size:1.7rem}.raf .ring{width:5.4rem;height:5.4rem}.raf .ring b{font-size:2.4rem}
   .card .seg{flex-direction:column}

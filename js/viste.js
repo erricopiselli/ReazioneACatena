@@ -40,21 +40,22 @@ function pubblico(){
 function esito(){
   if(G.wait==='sus')return '<p class="es sus">'+(G.detto?'«'+esc(G.detto)+'»… ':'')+'Vediamo…</p>';
   if(G.sol)return '<p class="es '+(G.sol.t>=0?'ok s'+G.sol.t:'')+'" data-an="es'+G.sol.t+G.x.i+'">'+(G.sol.t>=0?'Esatto! +'+G.sol.p+' a '+esc(nome(G.sol.t)):'Questa non l’ha presa nessuno')+'</p>';
-  if(G.err)return '<p class="es ko" data-an="er'+G.x.i+'.'+G.turn+'.'+G.open+'">No, non è questa!'+(duello()&&!(G.prov||[]).length?' Nuovo aiuto per tutti. ':'')+((G.cfg.passa||duello()||G.tie)&&G.turn>=0?' Tocca a '+esc(nome(G.turn)):' Riprovate')+'</p>';
+  if(G.err)return '<p class="es ko" data-an="er'+G.x.i+'.'+G.turn+'.'+G.open+'">'+(G.err.tempo?'Tempo scaduto!':'No, non è questa!')+''+(duello()&&!(G.prov||[]).length?' Nuovo aiuto per tutti. ':'')+((G.cfg.passa||duello()||G.tie)&&G.turn>=0?' Tocca a '+esc(nome(G.turn)):' Riprovate')+'</p>';
   return '<p class="es">'+(G.turn>=0?'Tocca a <b class="t'+G.turn+'">'+esc(nome(G.turn))+'</b>':'Risponde chi è più veloce')+'</p>';
 }
+function risposta(){return G.tm&&!G.sol?'<div class="rt">'+ring()+esito()+'</div>':esito();}
 function pubEnigma(){
   var e=ENIGMI[G.x.l[G.x.i]],k=G.x.l[G.x.i];
   return '<section class="st"><div class="ind">'+DOMANDE.map(function(q,i){var ap=i<G.open;
-    return '<div class="ri'+(ap?' ap':'')+(i===G.open-1&&!G.sol?' ora':'')+'"><b>'+q+'</b><p>'+(ap?'<span data-an="e'+k+i+'">'+esc(e.i[i])+'</span>':'')+'</p><em>'+G.cfg['a'+(i+1)]+'</em></div>';}).join('')+'</div>'+
-    pan(G.sol?esc(e.s):G.wait?'?':'. . .',G.sol?(G.sol.t>=0?'ok':'oro'):'vuoto'+(G.wait?' batte':''),G.sol?'so'+k:'')+esito()+'</section>';
+    return '<div class="ri'+(ap?' ap':G.sol?' dopo':'')+(i===G.open-1&&!G.sol?' ora':'')+'"><b>'+q+'</b><p>'+(ap||G.sol?'<span data-an="e'+k+i+'">'+esc(e.i[i])+'</span>':'')+'</p><em>'+G.cfg['a'+(i+1)]+'</em></div>';}).join('')+'</div>'+
+    pan(G.sol?esc(e.s):G.wait?'?':'. . .',G.sol?(G.sol.t>=0?'ok':'oro'):'vuoto'+(G.wait?' batte':''),G.sol?'so'+k:'')+risposta()+'</section>';
 }
 function pubCatena(){
   var k=G.x.l[G.x.i],c=CATENE[k];
   return '<section class="st"><div class="cat l'+c.c.length+'">'+c.c.map(function(w,i){
     var h=i===c.h,on=G.sol&&(i===c.h||i===c.h+1),cl=h?(G.sol?(G.sol.t>=0?'ok':'oro'):'hid'+(G.wait?' batte':'')):'';
     return (i?(on?ANELLO_ON:ANELLO):'')+pan(h&&!G.sol?celle(w,G.lett):esc(w),cl,h&&G.sol?'cs'+k:'c'+k+'.'+i);}).join('')+'</div>'+
-    (G.sol?'<p class="nota spi" data-an="sp'+k+'">'+esc(c.n)+'</p>':'<p class="nota">Vale <b class="val">'+valore()+'</b> punti</p>')+esito()+'</section>';
+    (G.sol?'<p class="nota spi" data-an="sp'+k+'">'+esc(c.n)+'</p>':'<p class="nota">Vale <b class="val">'+valore()+'</b> punti</p>')+risposta()+'</section>';
 }
 function coppia(){var iv=G.iv,m=membri(iv.ord[iv.k]);if(m.length<2)return null;var n=m.length,ch=m[iv.s%n];return {ch:ch,altri:m.filter(function(x){return x!==ch;})};}
 function pubIntesa(){
@@ -154,7 +155,7 @@ function moduli(){
     if(mod!=='sq')return '<div class="card s'+i+'"><label>'+(mod==='pc'?'Il tuo nome':(i+1)+'° giocatore')+'<input data-p="t.'+i+'.n" value="'+esc(t.n)+'" placeholder="'+(mod==='pc'?'Tu':'Giocatore '+(i+1))+'" maxlength="18" autocomplete="off"></label></div>';
     return '<div class="card s'+i+'"><label>Nome della squadra<input data-p="t.'+i+'.n" value="'+esc(t.n)+'" placeholder="'+(i?'Squadra Blu':'Squadra Arancio')+'" maxlength="18" autocomplete="off"></label><p class="lab">Concorrenti (due o tre)</p>'+
       [0,1,2].map(function(j){return '<input data-p="t.'+i+'.m.'+j+'" value="'+esc(t.m[j])+'" placeholder="'+(j+1)+(j===2?'° (se c’è)':'° concorrente')+'" maxlength="16" autocomplete="off">';}).join('')+'</div>';}).join('')+'</div>'+
-    '<div class="dif"><span>Difficoltà</span>'+scelta('dif',G.cfg.dif,[[1,'Facile'],[2,'Media'],[3,'Difficile']])+'</div><div class="row">'+(mod==='pc'?'':B('regola',{k:'cond',d:1},(G.cfg.cond?'🎙 Con conduttore':'⌨️ Senza conduttore')+'<small>'+(G.cfg.cond?'risposte a voce':'risposte scritte')+'</small>','sec'))+B('@regole',null,'⚙️ Regole<small>punti, tempi e durata</small>','sec')+'</div>'+B('comincia',null,'Comincia la puntata','pri wide gran')+'</section>';
+    '<div class="dif"><span>Difficoltà</span>'+scelta('dif',G.cfg.dif,[[1,'Facile'],[2,'Media'],[3,'Difficile']])+'</div><div class="dif"><span>Secondi per rispondere</span>'+scelta('tr',G.cfg.tr,[[0,'Senza'],[20,'20'],[30,'30'],[40,'40'],[60,'60']])+'</div><div class="row">'+(mod==='pc'?'':B('regola',{k:'cond',d:1},(G.cfg.cond?'🎙 Con conduttore':'⌨️ Senza conduttore')+'<small>'+(G.cfg.cond?'risposte a voce':'risposte scritte')+'</small>','sec'))+B('@regole',null,'⚙️ Regole<small>punti, tempi e durata</small>','sec')+'</div>'+B('comincia',null,'Comincia la puntata','pri wide gran')+'</section>';
 }
 function regole(){
   return '<div class="reg">'+REGOLE.map(function(r){

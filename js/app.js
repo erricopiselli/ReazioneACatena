@@ -70,7 +70,7 @@ function battito(){
 setInterval(function(){if(!RP)tmCheck();battito();},100);
 function musica(){          // tensione di sottofondo: sulla TV, mai sul telefono-regia
   if(RP)return;var k='';
-  if(G&&!G.pause&&!G.wait){if(G.tm&&G.tm.run)k='t'+G.man+(G.iv?G.iv.k:'')+(G.f?G.f.i+'.'+G.f.step+'.'+G.f.out.length:'');else if((G.scr==='gioco'&&G.man<2||G.scr==='spareggio')&&!G.sol&&(G.open||G.man>0))k='q'+G.man+G.x.i;}
+  if(G&&!G.pause&&!G.wait){if(G.tm&&G.tm.run)k='t'+G.man+(G.man<2||G.tie?G.x.i+'.'+G.turn+'.'+G.open+(G.prov||[]).length+G.lett:'')+(G.iv?G.iv.k:'')+(G.f?G.f.i+'.'+G.f.step+'.'+G.f.out.length:'');else if((G.scr==='gioco'&&G.man<2||G.scr==='spareggio')&&!G.sol&&(G.open||G.man>0))k='q'+G.man+G.x.i;}
   if(!SND)k='';
   if(k===MKEY)return;MKEY=k;if(k)musicStart(k[0]==='t'?Math.max(1,tmLeft()):0);else musicStop();
 }
